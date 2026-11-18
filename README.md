@@ -1,36 +1,216 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SubGuard AI
 
-## Getting Started
+### AI 기반 구독 서비스 통합 관리 및 최적화 웹 애플리케이션
 
-First, run the development server:
+SubGuard AI는 사용자가 이용 중인 다양한 구독 서비스를 한곳에서 관리하고, AI 분석을 통해 불필요한 구독 지출을 줄일 수 있도록 지원하는 웹 애플리케이션입니다.
+
+사용자는 구독 서비스를 직접 등록하거나 결제 내역 이미지를 업로드하여 구독 정보를 관리할 수 있습니다. 또한 서비스 이용 현황 설문과 Gemini AI 기반 분석을 통해 자신의 구독 이용 패턴을 점검하고 맞춤형 구독 최적화 추천을 받을 수 있습니다.
+
+---
+
+## 1. 프로젝트 개요
+
+### 개발 배경
+
+OTT, 음악 스트리밍, 클라우드 저장소, AI 서비스 등 다양한 구독형 서비스가 증가하면서 사용자가 여러 구독 서비스의 결제 금액과 이용 현황을 체계적으로 관리하기 어려워지고 있습니다.
+
+특히 사용 빈도가 낮은 서비스를 계속 결제하거나 여러 구독 서비스의 결제일을 정확히 파악하지 못해 불필요한 지출이 발생할 수 있습니다.
+
+SubGuard AI는 이러한 문제를 해결하기 위해 개발되었습니다.
+
+### 개발 목적
+
+- 여러 구독 서비스의 정보를 한곳에서 통합 관리
+- 구독 서비스별 결제 금액과 이용 현황 확인
+- 결제 내역 이미지의 AI 분석을 통한 정보 입력 지원
+- 이용 현황 설문을 통한 구독 서비스 활용도 점검
+- Gemini AI를 활용한 맞춤형 구독 최적화 추천
+- 불필요한 구독 지출 감소 및 합리적인 소비 지원
+
+---
+
+## 2. 주요 기능
+
+### 2.1 회원가입 및 로그인
+
+- Supabase Authentication 기반 사용자 인증
+- 회원가입 및 로그인 기능
+- 사용자 계정별 구독 데이터 관리
+
+### 2.2 구독 서비스 통합 관리
+
+- 구독 서비스 등록 및 관리
+- 구독 서비스별 결제 정보 확인
+- 등록된 구독 서비스 목록 조회
+- 대시보드를 통한 구독 현황 확인
+
+### 2.3 AI 결제 내역 이미지 분석
+
+- 결제 내역 이미지 업로드
+- Gemini AI를 활용한 이미지 분석
+- 이미지에서 구독 관련 정보 추출
+- 분석 결과를 활용한 구독 정보 등록 지원
+
+### 2.4 구독 결제 내역 관리
+
+- 구독 서비스의 결제 내역 확인
+- 등록된 결제 정보 관리
+- 구독 지출 현황 파악
+
+### 2.5 구독 서비스 이용 현황 설문
+
+- 사용자가 등록한 구독 서비스의 이용 현황 조사
+- 서비스별 사용 빈도 및 활용도 점검
+- AI 추천에 활용할 이용 정보 수집
+
+### 2.6 Gemini AI 기반 구독 최적화 추천
+
+- 구독 정보와 이용 현황을 바탕으로 AI 분석
+- 사용자의 구독 서비스 활용도 평가
+- 불필요한 구독 서비스 점검
+- 맞춤형 구독 최적화 의견 제공
+
+### 2.7 SMS 알림 설정
+
+- SMS 알림 설정 페이지 제공
+- 사용자 휴대전화 번호 입력
+- Supabase 데이터베이스에 전화번호 저장
+
+※ 실제 SMS 자동 발송 및 휴대전화 인증 기능은 향후 개발 예정입니다.
+
+---
+
+## 3. 사용 기술
+
+| 구분 | 기술 |
+|---|---|
+| Frontend | Next.js, React, TypeScript |
+| Styling | Tailwind CSS |
+| Backend | Next.js API Routes |
+| Database | Supabase (PostgreSQL) |
+| Authentication | Supabase Authentication |
+| AI | Google Gemini API |
+| Deployment | Vercel |
+| Version Control | Git, GitHub |
+| Development Tool | Visual Studio Code |
+
+---
+
+## 4. 시스템 구성
+
+SubGuard AI는 Next.js 기반 웹 애플리케이션으로 구현되었습니다.
+
+**시스템 동작 구조**
+
+1. 사용자가 웹 브라우저를 통해 SubGuard AI에 접속합니다.
+2. Next.js 애플리케이션에서 사용자 요청을 처리합니다.
+3. Supabase Authentication을 통해 사용자 인증을 수행합니다.
+4. Supabase 데이터베이스에 구독 정보와 이용 현황 데이터를 저장합니다.
+5. AI 분석이 필요한 기능은 Gemini API를 활용합니다.
+6. 분석 결과와 구독 관리 정보를 웹 화면에 제공합니다.
+
+**시스템 구성 요소**
+
+- **Next.js:** 사용자 인터페이스 및 애플리케이션 기능
+- **Supabase:** 사용자 인증 및 데이터베이스
+- **Gemini AI:** 결제 이미지 분석 및 구독 최적화 추천
+- **Vercel:** 웹 애플리케이션 배포 및 호스팅
+- **GitHub:** 프로젝트 소스코드 및 버전 관리
+
+---
+
+## 5. 프로젝트 실행 방법
+
+### 5.1 개발 환경
+
+- Node.js
+- npm
+- Git
+- Visual Studio Code 또는 기타 코드 편집기
+
+### 5.2 GitHub 저장소 복제
+
+```bash
+git clone https://github.com/junh226461/SubGuard-AI.git
+```
+
+### 5.3 프로젝트 폴더 이동
+
+```bash
+cd SubGuard-AI
+```
+
+### 5.4 패키지 설치
+
+```bash
+npm install
+```
+
+### 5.5 환경변수 설정
+
+프로젝트 최상위 폴더에 `.env.local` 파일을 생성하고 필요한 환경변수를 설정합니다.
+
+Supabase 연결 정보와 Gemini API 키가 필요합니다.
+
+보안을 위해 실제 API 키와 비밀 정보는 GitHub 저장소에 업로드하지 않습니다.
+
+### 5.6 개발 서버 실행
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 5.7 웹 브라우저 접속
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+다음 주소로 접속합니다.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+https://sub-guard-ai-two.vercel.app
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 6. 프로젝트 배포
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+SubGuard AI는 Vercel을 통해 배포되었습니다.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+GitHub 저장소:
 
-## Deploy on Vercel
+https://github.com/junh226461/SubGuard-AI
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+실제 서비스는 Vercel에 배포된 웹사이트를 통해 이용할 수 있습니다.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 7. 향후 개발 계획
+
+### SMS 자동 알림 기능
+
+- SOLAPI 등 외부 문자 발송 API 연동
+- 휴대전화 번호 인증 기능 구현
+- 월간 구독 이용 현황 설문 알림 자동 발송
+
+### 서비스 고도화
+
+- 구독 이용 패턴 분석 기능 개선
+- AI 추천 결과의 정확도 향상
+- 구독 지출 통계 및 시각화 기능 확장
+
+---
+
+## 8. 프로젝트 기대 효과
+
+SubGuard AI를 통해 사용자는 여러 구독 서비스를 효율적으로 관리할 수 있습니다.
+
+또한 결제 내역 분석과 이용 현황 설문, AI 기반 추천 기능을 통해 자신의 구독 소비 패턴을 파악하고 불필요한 지출을 줄이는 데 도움을 받을 수 있습니다.
+
+본 프로젝트는 AI 기술을 일상적인 소비 관리 문제에 적용한 웹 애플리케이션이라는 점에서 의의가 있습니다.
+
+---
+
+## 9. 개발 및 프로젝트 정보
+
+- **프로젝트명:** SubGuard AI
+- **프로젝트 유형:** 대학교 최종 프로젝트
+- **개발 형태:** AI 기반 웹 애플리케이션(SubGuard Agentic AI)
+- **개발 도구:** Visual Studio Code
+- **배포 플랫폼:** Vercel
+- **소스코드 관리:** GitHub
