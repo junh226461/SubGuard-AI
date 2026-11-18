@@ -27,6 +27,7 @@ const formatDate = (date: string) =>
 
 const getServiceIcon = (name: string) => {
   const lower = name.toLowerCase();
+
   if (lower.includes("netflix")) return "🎬";
   if (lower.includes("spotify")) return "🎵";
   if (lower.includes("youtube")) return "▶️";
@@ -34,6 +35,7 @@ const getServiceIcon = (name: string) => {
   if (lower.includes("adobe")) return "🎨";
   if (lower.includes("chatgpt")) return "🤖";
   if (lower.includes("disney")) return "🏰";
+
   return "📦";
 };
 
@@ -56,6 +58,8 @@ const getServiceCategory = (name: string) => {
   return "기타";
 };
 
+// 사이드바 메뉴
+// SMS 알림 설정 추가
 const menus = [
   "대시보드",
   "구독 관리",
@@ -63,6 +67,7 @@ const menus = [
   "결제 내역 관리",
   "사용량 진단",
   "AI 추천",
+  "SMS 알림 설정",
 ];
 
 export default function Home() {
@@ -126,6 +131,7 @@ export default function Home() {
           setSubscriptions(subscriptionResult.value);
         } else {
           const error = subscriptionResult.reason;
+
           setErrorMessage(
             error instanceof Error
               ? error.message
@@ -138,6 +144,7 @@ export default function Home() {
           setAnalysisError("");
         } else {
           const error = analysisResult.reason;
+
           setAnalysisError(
             error instanceof Error
               ? error.message
@@ -241,7 +248,7 @@ export default function Home() {
     }
   };
 
-  // 구독 상태 변경 - 새 기능
+  // 구독 상태 변경
   const handleChangeStatus = async (
     item: Subscription
   ) => {
@@ -334,7 +341,7 @@ export default function Home() {
     router.refresh();
   };
 
-  // 사이드바 메뉴
+  // 사이드바 메뉴 이동
   const handleMenuClick = (menu: string) => {
     if (menu === "결제내역 분석") {
       router.push("/upload");
@@ -353,6 +360,12 @@ export default function Home() {
 
     if (menu === "AI 추천") {
       router.push("/recommendations");
+      return;
+    }
+
+    // 새 기능: SMS 알림 설정
+    if (menu === "SMS 알림 설정") {
+      router.push("/sms-settings");
       return;
     }
 
@@ -689,6 +702,7 @@ export default function Home() {
                         <p className="text-sm font-semibold text-green-700">
                           유지 추천
                         </p>
+
                         <p className="mt-3 text-2xl font-bold">
                           {keepCount}개
                         </p>
@@ -698,6 +712,7 @@ export default function Home() {
                         <p className="text-sm font-semibold text-amber-700">
                           재검토
                         </p>
+
                         <p className="mt-3 text-2xl font-bold">
                           {reviewCount}개
                         </p>
@@ -707,6 +722,7 @@ export default function Home() {
                         <p className="text-sm font-semibold text-red-700">
                           해지 검토
                         </p>
+
                         <p className="mt-3 text-2xl font-bold">
                           {cancelCount}개
                         </p>
