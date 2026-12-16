@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "../lib/supabase/client";
+import AgentOverview from "./components/AgentOverview";
 
 import {
   getSubscriptions,
@@ -67,6 +68,7 @@ const menus = [
   "결제 내역 관리",
   "사용량 진단",
   "AI 추천",
+  "AI Agent",
   "SMS 알림 설정",
 ];
 
@@ -364,6 +366,11 @@ export default function Home() {
     }
 
     // 새 기능: SMS 알림 설정
+    if (menu === "AI Agent") {
+      router.push("/agent");
+      return;
+    }
+
     if (menu === "SMS 알림 설정") {
       router.push("/sms-settings");
       return;
@@ -434,30 +441,38 @@ export default function Home() {
           <h1 className="text-2xl font-bold">
             SubGuard{" "}
             <span className="text-blue-400">
-              AI
+              AI 2.0
             </span>
           </h1>
 
           <p className="mt-2 text-sm text-slate-400">
-            스마트 구독 관리 서비스
+            Agentic AI 기반 구독 관리 서비스
           </p>
 
-          <nav className="mt-8 space-y-2">
-            {menus.map((menu) => (
-              <button
-                key={menu}
-                type="button"
-                onClick={() => handleMenuClick(menu)}
-                className={`w-full rounded-lg px-4 py-3 text-left text-sm transition ${
-                  activeMenu === menu
-                    ? "bg-blue-600 text-white"
-                    : "text-slate-300 hover:bg-slate-800"
-                }`}
-              >
-                {menu}
-              </button>
-            ))}
-          </nav>
+          
+<nav className="mt-8 space-y-2">
+  {menus.map((menu) => (
+    <button
+      key={menu}
+      type="button"
+      onClick={() => handleMenuClick(menu)}
+      className={`w-full rounded-lg px-4 py-3 text-left text-sm transition ${
+        activeMenu === menu
+          ? "bg-blue-600 text-white"
+          : "text-slate-300 hover:bg-slate-800"
+      }`}
+    >
+      {menu === "AI Agent"
+        ? "Agentic AI"
+        : menu === "AI 추천"
+          ? "기본 AI 추천"
+          : menu === "결제내역 분석"
+            ? "결제 내역 분석"
+            : menu}
+    </button>
+  ))}
+</nav>
+
 
           <div className="mt-6 border-t border-slate-700 pt-5">
             <p className="mb-3 break-all text-xs text-slate-400">
@@ -497,9 +512,9 @@ export default function Home() {
               </p>
             </div>
 
-            <span className="rounded-full bg-blue-100 px-4 py-2 text-sm font-medium text-blue-700">
-              SubGuard AI
-            </span>
+            <span className="rounded-full bg-violet-100 px-4 py-2 text-sm font-semibold text-violet-700">
+  SubGuard AI 2.0
+</span>
           </header>
 
           {errorMessage && (
@@ -568,6 +583,11 @@ export default function Home() {
                 </div>
               </section>
 
+              <AgentOverview
+  currentMonthly={totalMonthly}
+  dataLoading={dataLoading}
+/>
+
               {/* 해지 완료 현황 */}
               <section className="mt-5 rounded-2xl border border-green-100 bg-green-50 p-5">
                 <div className="flex flex-wrap items-center justify-between gap-4">
@@ -604,11 +624,12 @@ export default function Home() {
                 <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <h3 className="text-xl font-bold">
-                      🤖 AI 구독 분석 요약
+                      📊 기본 AI 추천 분석 요약
                     </h3>
 
                     <p className="mt-2 text-sm text-slate-500">
-                      Supabase에 저장된 최신 Gemini AI 분석 결과
+                      사용량 설문을 기반으로 생성한 기본 Gemini AI 추천 결과입니다.
+목표 예산 기반의 심층 분석은 Agentic AI를 이용해주세요.
                     </p>
                   </div>
 
@@ -623,6 +644,42 @@ export default function Home() {
                       : "새로고침"}
                   </button>
                 </div>
+
+
+                {/* Agentic AI 심층 분석 안내 */}
+
+                <div className="mb-6 rounded-2xl border border-violet-200 bg-violet-50 p-5">
+
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+
+                    <div>
+                      <p className="text-xs font-bold tracking-widest text-violet-600">
+                        SUBGUARD AI 2.0
+                      </p>
+
+                      <h4 className="mt-2 text-lg font-bold text-slate-900">
+                        더 정교한 구독 관리가 필요하신가요?
+                      </h4>
+
+                      <p className="mt-2 text-sm leading-6 text-slate-600">
+                        Agentic AI는 목표 예산, 필수 유지 서비스,
+                        사용량 및 과거 의사결정 기록을 종합하여
+                        검증된 최적화 전략을 제안합니다.
+                      </p>
+                    </div>
+
+                    <Link
+                      href="/agent"
+                      className="rounded-xl bg-violet-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-violet-700"
+                    >
+                      Agentic AI 심층 분석 →
+                    </Link>
+
+                  </div>
+
+                </div>
+
+
 
                 {analysisLoading ? (
                   <p className="py-8 text-center text-slate-500">

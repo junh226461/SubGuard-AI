@@ -236,8 +236,8 @@ export default function SurveyPage() {
       ]);
 
       setSuccessMessage(
-        `${targetSubscription.service_name} 사용량 진단이 저장되었습니다.`
-      );
+  `${targetSubscription.service_name} 사용량 진단이 저장되었습니다. AI Agent를 다시 실행하면 최신 사용량 정보가 최적화 전략에 반영됩니다.`
+);
     } catch (error) {
       setErrorMessage(
         error instanceof Error
@@ -378,14 +378,68 @@ export default function SurveyPage() {
         )}
 
         {/* 성공 메시지 */}
+        
         {successMessage && (
           <div
             role="status"
-            className="mb-5 rounded-xl bg-green-50 p-4 text-sm text-green-800"
+            className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5"
           >
-            {successMessage}
+            <p className="font-bold text-emerald-700">
+              ✓ 사용량 진단 저장 완료
+            </p>
+
+            <p className="mt-2 text-sm leading-6 text-emerald-700">
+              {successMessage}
+            </p>
+
+            <div className="mt-5 rounded-2xl bg-slate-950 p-5 text-white">
+
+              <p className="text-xs font-bold tracking-widest text-violet-400">
+                SUBGUARD AI 2.0
+              </p>
+
+              <h3 className="mt-3 text-lg font-bold">
+                🤖 Agentic AI 재분석
+              </h3>
+
+              <p className="mt-3 text-sm leading-6 text-slate-300">
+                변경된 사용량과 서비스 필요성,
+                향후 이용 계획을 반영하여
+                새로운 구독 최적화 전략을 수립합니다.
+              </p>
+
+              <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                {[
+                  "최신 사용량 데이터 반영",
+                  "서비스 가치 점수 재계산",
+                  "목표 예산 기반 최적화",
+                  "독립적인 목표 달성 검증",
+                ].map((item) => (
+                  <div
+                    key={item}
+                    className="rounded-xl bg-slate-800 p-3 text-xs text-slate-300"
+                  >
+                    ✓ {item}
+                  </div>
+                ))}
+              </div>
+
+              <Link
+                href="/agent"
+                className="mt-5 block rounded-xl bg-violet-600 px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-violet-500"
+              >
+                최신 데이터로 AI 재분석하기 →
+              </Link>
+
+              <p className="mt-3 text-center text-xs text-slate-400">
+                AI Agent 페이지에서 목표를 설정하고
+                분석을 실행할 수 있습니다.
+              </p>
+
+            </div>
           </div>
         )}
+
 
         {/* 설문 목록 */}
         {loading ? (
