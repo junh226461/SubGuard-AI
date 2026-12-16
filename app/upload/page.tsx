@@ -288,8 +288,8 @@ export default function UploadPage() {
 
       setSaved(true);
       setSaveMessage(
-        "결제 내역이 Supabase에 정상적으로 저장되었습니다."
-      );
+  "결제 내역이 정상적으로 저장되었습니다. 결제 내역 관리에서 구독 서비스를 연결한 후 Agentic AI 최적화를 진행할 수 있습니다."
+);
     } catch (error) {
       setSaveError(true);
       setSaveMessage(
@@ -619,16 +619,161 @@ export default function UploadPage() {
                 </div>
               )}
 
+              
               {saved && (
-                <div className="mt-5 text-center">
-                  <Link
-                    href="/"
-                    className="font-semibold text-blue-600 hover:underline"
-                  >
-                    대시보드로 돌아가기 →
-                  </Link>
+                <div className="mt-6 rounded-2xl bg-slate-950 p-6 text-white">
+
+                  {/* 상단 헤더 */}
+
+                  <p className="text-xs font-bold tracking-widest text-violet-400">
+                    SUBGUARD AI 2.0
+                  </p>
+
+                  <h3 className="mt-3 text-xl font-bold">
+                    🤖 Agentic AI 연동
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-6 text-slate-300">
+                    저장된 결제 내역을 구독 서비스와 연결하고
+                    사용량을 진단하면 최신 구독 정보를 기반으로
+                    AI 최적화 전략을 수립할 수 있습니다.
+                  </p>
+
+                  {/* 결제 분석 결과 안내 */}
+
+                  <div className="mt-5 rounded-xl border border-slate-700 bg-slate-800 p-4">
+
+                    <p className="text-sm font-bold text-emerald-400">
+                      ✓ 결제 내역 저장 완료
+                    </p>
+
+                    <p className="mt-2 text-sm leading-6 text-slate-300">
+                      {analysisResult.is_subscription === true
+                        ? "AI가 구독 결제로 판단했습니다. 결제 내역 관리에서 해당 구독 서비스를 연결해주세요."
+                        : analysisResult.is_subscription === false
+                          ? "AI가 일반 결제로 판단했습니다. 실제 구독 결제인 경우에만 구독 서비스와 연결해주세요."
+                          : "구독 결제 여부를 확인하지 못했습니다. 실제 결제 내용을 확인해주세요."}
+                    </p>
+
+                  </div>
+
+                  {/* 서비스 연동 과정 */}
+
+                  <div className="mt-5 space-y-3">
+
+                    {[
+                      {
+                        number: "01",
+                        title: "결제 내역 저장",
+                        description:
+                          "Gemini 이미지 분석 결과 저장 완료",
+                        completed: true,
+                      },
+                      {
+                        number: "02",
+                        title: "구독 서비스 연결",
+                        description:
+                          "결제 내역을 실제 구독 서비스와 연결",
+                        completed: false,
+                      },
+                      {
+                        number: "03",
+                        title: "사용량 진단",
+                        description:
+                          "이용 빈도와 필요성 및 향후 계획 입력",
+                        completed: false,
+                      },
+                      {
+                        number: "04",
+                        title: "Agentic AI 최적화",
+                        description:
+                          "목표 예산에 맞는 전략 수립 및 검증",
+                        completed: false,
+                      },
+                    ].map((step) => (
+                      <div
+                        key={step.number}
+                        className="flex items-center gap-4 rounded-xl bg-slate-800 p-4"
+                      >
+                        <div
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+                            step.completed
+                              ? "bg-emerald-950 text-emerald-400"
+                              : "bg-violet-950 text-violet-300"
+                          }`}
+                        >
+                          {step.completed
+                            ? "✓"
+                            : step.number}
+                        </div>
+
+                        <div>
+                          <p className="text-sm font-bold">
+                            {step.title}
+                          </p>
+
+                          <p className="mt-1 text-xs text-slate-400">
+                            {step.description}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+
+                  </div>
+
+                  {/* 데이터 반영 안내 */}
+
+                  <div className="mt-5 rounded-xl border border-amber-900 bg-amber-950/40 p-4">
+                    <p className="text-sm leading-6 text-amber-300">
+                      결제 내역을 저장하는 것만으로는
+                      활성 구독 서비스나 월 구독료가
+                      변경되지 않습니다.
+                      필요한 경우 구독 서비스 연결을
+                      먼저 진행해주세요.
+                    </p>
+                  </div>
+
+                  {/* 페이지 이동 버튼 */}
+
+                  <div className="mt-6 space-y-3">
+
+                    <Link
+                      href="/transactions"
+                      className="block rounded-xl bg-violet-600 px-5 py-4 text-center text-sm font-bold text-white transition hover:bg-violet-500"
+                    >
+                      결제 내역 확인 및 구독 연결하기 →
+                    </Link>
+
+                    <div className="grid gap-3 sm:grid-cols-2">
+
+                      <Link
+                        href="/survey"
+                        className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-center text-sm font-semibold text-slate-200 hover:bg-slate-700"
+                      >
+                        사용량 진단하기 →
+                      </Link>
+
+                      <Link
+                        href="/agent"
+                        className="rounded-xl border border-violet-700 bg-violet-950/50 px-4 py-3 text-center text-sm font-semibold text-violet-300 hover:bg-violet-900"
+                      >
+                        AI Agent 실행하기 →
+                      </Link>
+
+                    </div>
+
+                    <Link
+                      href="/"
+                      className="block py-2 text-center text-sm text-slate-400 hover:text-white"
+                    >
+                      대시보드로 돌아가기
+                    </Link>
+
+                  </div>
+
                 </div>
               )}
+
             </div>
           </section>
         )}

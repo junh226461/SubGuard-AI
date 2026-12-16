@@ -335,6 +335,7 @@ export default function RecommendationsPage() {
       (item) => item.status === "cancel"
     ).length ?? 0;
 
+  
   if (authLoading) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-100">
@@ -348,7 +349,9 @@ export default function RecommendationsPage() {
   return (
     <main className="min-h-screen bg-slate-100 p-5 text-slate-900 md:p-10">
       <div className="mx-auto max-w-5xl">
+
         {/* 페이지 상단 */}
+
         <header className="mb-8">
           <Link
             href="/"
@@ -369,11 +372,135 @@ export default function RecommendationsPage() {
               </p>
             </div>
 
-            <span className="rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
-              SubGuard AI
+            <span className="rounded-full bg-violet-100 px-4 py-2 text-sm font-semibold text-violet-700">
+              SubGuard AI 2.0
             </span>
           </div>
         </header>
+
+        {/* Agentic AI 심층 분석 안내 */}
+
+        <section className="mb-8 rounded-3xl bg-slate-950 p-6 text-white shadow-lg md:p-8">
+
+          <p className="text-xs font-bold tracking-widest text-violet-400">
+            SUBGUARD AI 2.0
+          </p>
+
+          <h2 className="mt-3 text-2xl font-bold md:text-3xl">
+            🤖 Agentic AI 심층 분석
+          </h2>
+
+          <p className="mt-3 text-sm leading-7 text-slate-300">
+            기존 AI 추천을 넘어 사용자의 목표 예산과
+            필수 유지 서비스를 고려한 최적화 전략을
+            자율적으로 수립합니다.
+          </p>
+
+          {/* Agentic AI 주요 기능 */}
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+
+            {[
+              {
+                icon: "🎯",
+                title: "목표 기반 분석",
+                description:
+                  "사용자가 설정한 목표와 예산 반영",
+              },
+              {
+                icon: "📊",
+                title: "구독료 최적화",
+                description:
+                  "동적 계획법 기반 최적 구독 조합 탐색",
+              },
+              {
+                icon: "✅",
+                title: "독립적인 목표 검증",
+                description:
+                  "최적화 결과의 목표 달성 여부 검증",
+              },
+              {
+                icon: "🔄",
+                title: "자율적인 전략 재수립",
+                description:
+                  "목표 달성이 불가능할 때 대안 제시",
+              },
+              {
+                icon: "🧠",
+                title: "장기 기억 및 피드백",
+                description:
+                  "과거 분석 경험과 사용자 선호도 활용",
+              },
+              {
+                icon: "👤",
+                title: "사용자 의사결정",
+                description:
+                  "최종 전략에 대한 사용자 승인 및 거절",
+              },
+            ].map((feature) => (
+              <div
+                key={feature.title}
+                className="rounded-2xl border border-slate-700 bg-slate-800 p-4"
+              >
+                <div className="text-2xl">
+                  {feature.icon}
+                </div>
+
+                <h3 className="mt-3 text-sm font-bold">
+                  {feature.title}
+                </h3>
+
+                <p className="mt-2 text-xs leading-6 text-slate-400">
+                  {feature.description}
+                </p>
+              </div>
+            ))}
+
+          </div>
+
+          {/* Agentic AI 페이지 이동 */}
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+
+            <Link
+              href="/agent"
+              className="rounded-xl bg-violet-600 px-5 py-4 text-center text-sm font-bold text-white transition hover:bg-violet-500"
+            >
+              Agentic AI 심층 분석 시작하기 →
+            </Link>
+
+            <Link
+              href="/agent/history"
+              className="rounded-xl border border-slate-700 bg-slate-800 px-5 py-4 text-center text-sm font-semibold text-slate-200 transition hover:bg-slate-700"
+            >
+              Agent 실행 이력 확인하기 →
+            </Link>
+
+          </div>
+
+          <p className="mt-5 text-xs leading-6 text-slate-400">
+            아래에서는 기존 사용량 설문 기반의
+            기본 Gemini AI 추천 기능을 이용할 수 있습니다.
+          </p>
+
+        </section>
+
+        {/* 기존 기본 AI 추천 기능 구분 */}
+
+        <div className="mb-6 border-l-4 border-blue-500 pl-4">
+
+          <h2 className="text-xl font-bold text-slate-900">
+            기본 AI 추천 분석
+          </h2>
+
+          <p className="mt-2 text-sm text-slate-500">
+            사용량 설문을 기반으로 구독 서비스별
+            유지 및 해지 검토 의견을 제공합니다.
+          </p>
+
+        </div>
+
+      
 
         {/* AI 분석 실행 */}
         <section className="mb-6 rounded-2xl bg-white p-6 shadow-sm md:p-8">
